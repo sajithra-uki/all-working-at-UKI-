@@ -1,0 +1,34 @@
+db.students.insertMany(
+    [
+       {_id:1, name:"Kavindya Perera", age:22 ,city:"Negombo", country:"Sri Lanka", courses:[{"Full Stack"},{"MongoDB"}], status:"Active"},
+       {_id:2 ,name:"Ishara Fernando" ,age:20 ,city:"Matara" ,country:"Sri Lanka" ,courses:[{"UI/UX"},{"React"}] ,status:"Active"},
+       {_id:3 ,name:"Tharindu Silva", age:25 ,city:"Kurunegala", country:"Sri Lanka", courses:[{"Data Science"},{"Phthon"}], status:"Active"},
+       {_id:4, name:"Menaka Jayasinghe", age:24, city:"Badulla" ,country:"Sri Lanka" ,courses:[{"React"},{"Node.js"}] ,status:"Inctive"},
+       {_id:5 ,name:"Dinesh Kumara", age:28, city:"Coimbatore", country:"India" ,courses:[{"Java"},{"Spring Boot"}] ,status:"Active"}, 
+    ]
+)
+
+db.students.updateMany({name:"Kavindya Perera"},{
+    $set:{courses:[{"Full Stack"},{"MongoDB"}]}
+}
+)
+
+db.students.updateMany({name:"Ishara Fernando"},{
+    $set:{courses:[{"UI/UX"},{"React"}]}
+}
+)
+
+db.students.updateMany({name:"Tharindu Silva"},{
+    $set:{courses:[{"Data Science"},{"Phthon"}]}
+}
+)
+
+db.students.updateMany({name:"Menaka Jayasinghe"},{
+    $set:{courses:[{"React"},{"Node.js"}]}
+}
+)
+
+db.students.updateMany({name:"Dinesh Kumara"},{
+    $set:{courses:[{"Java"},{"Spring Boot"}]}
+}
+)

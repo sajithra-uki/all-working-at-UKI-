@@ -1,0 +1,91 @@
+1.db.employees.insertMany(
+    [
+        {empId:201, name:"Ishara", age:26, department:"Development" ,role:"Frontend Dev" ,experience:3 ,city:"Colombo", salary:95000 ,skillsCount:4},
+        {empId:202, name:"Nimal", age:29, department:"Development" ,role:"Backend Dev" ,experience:5 ,city:"Kandy", salary:120000,skillsCount:5},
+        {empId:203, name:"Tharushi", age:24, department:"Design" ,role:"UI Designer" ,experience:2 ,city:"Galle", salary:80000 ,skillsCount:3},
+        {empId:204, name:"Pasan", age:31, department:"QA" ,role:"Test Engineer" ,experience:7 ,city:"Negombo", salary:110000 ,skillsCount:4},
+        {empId:205, name:"Sanduni", age:27, department:"Development" ,role:"Full Stack Dev" ,experience:4 ,city:"Jaffna", salary:130000 ,skillsCount:6},
+        {empId:206, name:"Chamod", age:23, department:"Intern" ,role:"Software Intern" ,experience:1 ,city:"Matara", salary:45000 ,skillsCount:2},
+        {empId:207, name:"Ruwani", age:28, department:"HR" ,role:"HR Executive" ,experience:4 ,city:"Colombo", salary:90000 ,skillsCount:3},
+        {empId:208, name:"Kasun", age:35, department:"Management" ,role:"Project Manager" ,experience:10 ,city:"Kandy", salary:180000 ,skillsCount:7},
+        {empId:209, name:"Dilshan", age:30, department:"QA" ,role:"Automation Eng" ,experience:6 ,city:"Kurunegala", salary:115000 ,skillsCount:5},
+        {empId:210, name:"Sewmi", age:25, department:"Design" ,role:"Graphic Designer" ,experience:3 ,city:"Colombo", salary:85000 ,skillsCount:4},
+    ]
+)
+1.db.employees.find({department: 'Development'})
+
+
+2.db.employees.find({ age: { $gt: 28 } })
+
+4.db.employees.updateOne(
+  { name: "Chamod" },
+  { $set: { role: "Junior Developer" } }
+)
+
+5.db.employees.deleteMany({ experience: { $lt: 2 } })
+
+6.db.employees.find().sort({ salary: -1 }).limit(3)
+
+7.db.employees.find().sort({ age: 1 }).limit(5)
+
+8.db.employees.find({ salary: { $gt: 100000 } })
+
+9.db.employees.find({ experience: { $lte: 4 } })
+
+10.db.employees.find({ skillsCount: { $ne: 4 } })
+
+11.db.employees.find({
+  department: { $in: ["Development", "Design"] }
+})
+
+12.db.employees.find({
+  age: { $gt: 25 },
+  salary: { $gt: 100000 }
+})
+
+13.db.employees.find({
+  department: { $ne: "QA" }
+})
+
+14.db.employees.find({
+  city: { $ne: "Colombo" },
+  experience: { $gt: 5 }
+})
+
+15.db.employees.updateOne(
+  { empId: 212 },
+  {
+    $set: {
+      name: "Rashmi",
+      age: 27,
+      city: "Matara"
+    }
+  },
+  { upsert: true }
+)
+
+15.db.employees.updateOne(
+  { empId: 212 },
+  {
+    $set: {
+      name: "Rashmi",
+      age: 27,
+      city: "Matara"
+    }
+  },
+  { upsert: true }
+)
+17.db.employees.updateOne(
+  { name: "Sanduni" },
+  { $push: { skills: "MongoDB" } }
+)
+
+18.db.employees.updateOne(
+  { name: "Ishara" },
+  { $pull: { skills: "React" } }
+)
+
+
+3,16,19 no anzer
+
+

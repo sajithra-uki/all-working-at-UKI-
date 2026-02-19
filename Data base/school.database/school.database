@@ -1,0 +1,344 @@
+
+
+1.
+db.STUDENTS.insertMany([
+  {
+    studentld:1,
+    Name:"Arun",
+    Age:21,
+    Gender:"male",
+    Course:"MERN",
+    Marks:85,
+    City:"Channai",
+    isActive:"true",
+    Skils:[
+    "HTML","CSS","JavaScript"
+  ]},
+  {studentld:2,Name:"Divya",Age:23, Gender:"Female", Course:"Python",Marks:92,City:"Banglore",isActive:"true",Skils:[
+    {Python,Django}
+  ]},
+  {studentld:3,Name:"Karthik",Age:20, Gender:"male", Course:"MERN",Marks:65,City:"Hadrabat",isActive:"False",Skils:[
+    {HTML,CSS}
+  ]},
+  {studentld:4,Name:"Meena",Age:22, Gender:"Female", Course:"Java",Marks:78,City:"Channai",isActive:"true",Skils:[
+    {Java,SPring}
+  ]},
+  {studentld:5,Name:"Rahul",Age:24, Gender:"male", Course:"MERN",Marks:90,City:"Banglore",isActive:"False",Skils:[
+    {React,Node.js}
+  ]},
+])
+
+
+2.
+db.STUDENTS.find({})
+3.
+db.STUDENTS.find({City:"Channai"})
+4.
+db.STUDENTS.aggregate([
+  {$project:{
+    Name:1,
+    Course:1,
+    Marks:1,
+    _id:0
+  }}
+])
+5.
+db.STUDENTS.updateOne({Name:"Arun"},{$set:{Marks:88}})
+6.
+db.STUDENTS.updateOne({Name:"Rahul"},{$addToSet:{Skils:"MONGODB"}})
+7.
+db.STUDENTS.aggregate([
+  {$match:{Course:"MERN"}}
+])
+8.
+db.STUDENTS.updateOne({Name:"Rahul"},{$set:{Skils:"MONGODB"}})
+9.
+db.STUDENTS.updateOne({},{$pull:{studentid:3}})
+10.
+db.STUDENTS.deleteOne({studentid:3})
+11.
+db.STUDENTS.deleteOne({studentid:3})
+12.
+db.STUDENTS.deleteOne({isActive:"False"})
+
+db.STUDENTS.find({Course:"MERN"}).sort({Marks:1}).limit(2)
+
+db.STUDENTS.find({Course:"MERN"}).sort({Marks:1}).limit(3)
+
+db.STUDENTS.find({Course:"MERN"}).sort({Marks:1}).limit(4)
+
+db.STUDENTS.find({Course:"MERN"}).sort({Marks:1}).limit(3)
+
+db.STUDENTS.find({},{City:"Channai"})
+
+db.STUDENTS.find({},{City:"Banglore"})
+
+db.STUDENTS.find({
+  $or:[
+    {City:"Banglore"},
+    {City:"Channai"}
+  ]
+})
+
+db.STUDENTS.find({
+  $and:[
+    {Course:"MERN"},
+    {Marks:{$gt:80}}
+  ]
+})
+
+db.STUDENTS.find({
+  $and:[
+    
+    {Marks:{$gt:85}}
+  ]
+})
+
+db.STUDENTS.find({
+  $and:[
+    
+    {Age:{$lte:22}}
+  ]
+})
+
+db.STUDENTS.find({
+  $or:[
+    {Course:"Java"},
+    {Course:"MERN"}
+  ]
+})
+
+db.STUDENTS.find({
+  $and:[
+    
+    {Marks:{$ne:90}}
+  ]
+})
+
+db.STUDENTS.aggregate([
+  {
+    $group: {
+      _id: "$Course",
+      totalStudents: { $sum: 1 }
+    }
+  }
+])
+
+db.STUDENTS.aggregate([
+  {
+    $group: {
+      _id: null,
+      totalStudents: { $sum: 1 }
+    }
+  }
+])
+
+db.STUDENTS.aggregate([
+  {
+    $group: {
+      _id: null,
+      totalMarks: { $sum: "$Marks" }
+    }
+  }
+])
+
+db.STUDENTS.aggregate([
+  {
+    $group: {
+      _id: "$Course",
+      totalStudents: { $sum: 1 }
+    }
+  }
+])
+
+db.STUDENTS.aggregate([
+  {
+    $group: {
+      _id: "$Course",
+      totalStudents: { $sum: 1 }
+    }
+  }
+])
+
+db.STUDENTS.aggregate([
+  {
+    $group: {
+      _id: "$Course",
+      totalStudents: { $sum: 1 }
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      Course: "$_id",
+      totalStudents: 1
+    }
+  }
+])
+
+db.STUDENTS.aggregate([
+  {
+    $group: {
+      _id: "$Course",
+      Marks: { $avg: 1 }
+    }
+  }
+])
+
+db.STUDENTS.aggregate([
+  {
+    $group: {
+      _id: "$Course",
+      averageMarks: { $avg: "$Marks" }
+    }
+  }
+])
+
+20.db.STUDENTS.aggregate([
+  {
+    $group: {
+      _id: null,
+      maxMarks: { $max: "$Marks" }
+    }
+  }
+])
+
+21db.STUDENTS.aggregate([
+  {
+    $group: {
+      _id: "$Course",
+      totalStudents: { $sum: 1 }
+    }
+  }
+])
+
+22.db.STUDENTS.aggregate([
+  {
+    $group: {
+      _id: "$Course",
+      averageMarks: { $avg: "$Marks" }
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      course: "$_id",
+      averageMarks: 1
+    }
+  }
+])
+
+23.db.STUDENTS.aggregate([
+  {
+    $group: {
+      _id: "$Course",
+      averageMarks: { $avg: "$Marks" }
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      course: "$_id",
+      highestMarks: 1
+    }
+  }
+])
+
+24db.STUDENTS.aggregate([
+  {
+    $group: {
+      _id: "$Course",
+      highestMarks: { $max: "$Marks" }
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      course: "$_id",
+      highestMarks: 1
+    }
+  }
+])
+
+25.db.STUDENTS.aggregate([
+  {
+    $group: {
+      _id: "$Course",
+      averageMarks: { $avg: "$Marks" }
+    }
+  },
+  {
+    $match: {
+      averageMarks: { $gt: 80 }
+    }
+  }
+])
+
+26.db.STUDENTS.aggregate([
+  {
+    $sort: { Marks: -1 }
+  },
+  {
+    $limit: 2
+  },
+  {
+    $project: {
+      _id: 0,
+      studentId: "$StudentId",
+      name: "$Name",
+      marks: "$Marks"
+    }
+  }
+])
+
+27.db.STUDENTS.aggregate([
+  {
+    $sort: { Marks: 1 }  
+  },
+  {
+    $limit: 1
+  },
+  {
+    $project: {
+      _id: 0,
+      studentId: "$StudentId",
+      name: "$Name",
+      marks: "$Marks"
+    }
+  }
+])
+
+28.db.STUDENTS.aggregate([
+  {
+    $sort: { Marks: 1 }  
+  },
+  {
+    $limit: 1
+  },
+  {
+    $project: {
+      _id: 0,
+      studentId: "$StudentId",
+      name: "$Name",
+      marks: "$Marks"
+    }
+  }
+])
+
+29.db.STUDENTS.aggregate([
+  {
+    $group: {
+      _id: null,
+      minMarks: { $min: "$Marks" }
+    }
+  },
+  {
+    $lookup: {
+      from: "STUDENTS",
+      localField: "minMarks",
+      foreignField: "Marks",
+      as: "lowestScorers"
+    }
+  }
+])
+

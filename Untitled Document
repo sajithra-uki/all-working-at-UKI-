@@ -1,0 +1,8 @@
+cd - file directery
+cd .. - back
+dir-check file
+git add 
+git add .ogit 
+git commit -m "all file"
+git push origin main
+git push -u origin

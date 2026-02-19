@@ -1,0 +1,119 @@
+// 1. Create a database named studentsDB
+use studentsDB;
+
+// 2. Create a collection named students and insert all given student records using insertMany()
+db.students.insertMany([
+  {
+    _id: 1,
+    name: "Kavindya Perera",
+    age: 22,
+    city: "Negombo",
+    country: "Sri Lanka",
+    courses: ["Full Stack", "MongoDB"],
+    status: "Active"
+  },
+  {
+    _id: 2,
+    name: "Ishara Fernando",
+    age: 20,
+    city: "Matara",
+    country: "Sri Lanka",
+    courses: ["UI/UX", "React"],
+    status: "Active"
+  },
+  {
+    _id: 3,
+    name: "Tharindu Silva",
+    age: 25,
+    city: "Kurunegala",
+    country: "Sri Lanka",
+    courses: ["Data Science", "Python"],
+    status: "Active"
+  },
+  {
+    _id: 4,
+    name: "Menaka Jayasinghe",
+    age: 24,
+    city: "Badulla",
+    country: "Sri Lanka",
+    courses: ["React", "Node.js"],
+    status: "Inactive"
+  },
+  {
+    _id: 5,
+    name: "Dinesh Kumara",
+    age: 28,
+    city: "Coimbatore",
+    country: "India",
+    courses: ["Java", "Spring Boot"],
+    status: "Active"
+  }
+]);
+
+// 3. Insert a new student named Anu
+db.students.insertOne({
+  name: "Anu",
+  age: 22,
+  city: "Batticaloa",
+  country: "Sri Lanka",
+  courses: ["React", "MongoDB"],
+  status: "Active"
+});
+
+// 4. Display all student documents
+db.students.find().pretty();
+
+// 5. Find the student whose name is Rahul
+db.students.find({ name: "Rahul" }).pretty();
+
+// 6. Find students whose age is greater than 23
+db.students.find({ age: { $gt: 23 } }).pretty();
+
+// 7. Find students whose age is less than or equal to 21
+db.students.find({ age: { $lte: 21 } }).pretty();
+
+// 8. Find students whose age is between 22 and 26
+db.students.find({ age: { $gte: 22, $lte: 26 } }).pretty();
+
+// 9. Find students who live in Colombo or Galle
+db.students.find({ city: { $in: ["Colombo", "Galle"] } }).pretty();
+
+// 10. Find students whose age is greater than 22 and status is Active
+db.students.find({ age: { $gt: 22 }, status: "Active" }).pretty();
+
+// 11. Display all students sorted by age in ascending order
+db.students.find().sort({ age: 1 }).pretty();
+
+// 12. Display all students sorted by age in descending order
+db.students.find().sort({ age: -1 }).pretty();
+
+// 13. Display only the top 3 youngest students using limit()
+db.students.find().sort({ age: 1 }).limit(3).pretty();
+
+// 14. Update the status of Priya to Active
+db.students.updateOne({ name: "Priya" }, { $set: { status: "Active" } });
+
+// 15. Add a new course Express.js to Arun Kumar’s course list using $push
+db.students.updateOne({ name: "Arun Kumar" }, { $push: { courses: "Express.js" } });
+
+// 16. Update all students from Sri Lanka to have status Active
+db.students.updateMany({ country: "Sri Lanka" }, { $set: { status: "Active" } });
+
+// 17. Upsert to update the student Kavya (age 25, city Trincomalee, courses MongoDB and Node.js)
+db.students.updateOne(
+  { name: "Kavya" },
+  { $set: { age: 25, city: "Trincomalee", courses: ["MongoDB", "Node.js"] } },
+  { upsert: true }
+);
+
+// 18. Find all students who are enrolled in the React course
+db.students.find({ courses: "React" }).pretty();
+
+// 19. Find students who are enrolled in more than one course
+db.students.find({ "courses.1": { $exists: true } }).pretty();
+
+// 20. Count the number of students who live in Sri Lanka
+db.students.countDocuments({ country: "Sri Lanka" });
+
+// 21. Delete all students whose age is greater than 27
+db.students.deleteMany({ age: { $gt: 27 } });
