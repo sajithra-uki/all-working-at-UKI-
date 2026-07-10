@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glass Login</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <style>
+        *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+
+    background:url("forest.jpg");
+    background-size:cover;
+    background-position:center;
+    height:100vh;
+}
+
+/* Navbar */
+
+header{
+
+    width:100%;
+    padding:20px 70px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    background:rgba(0,0,0,.25);
+}
+
+.logo{
+
+    color:#fff;
+    font-size:35px;
+    font-weight:bold;
+}
+
+nav a{
+
+    color:#fff;
+    text-decoration:none;
+    margin:0 20px;
+    font-weight:600;
+}
+
+.login-btn{
+
+    width:120px;
+    height:45px;
+
+    background:transparent;
+    border:2px solid white;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:17px;
+}
+
+/* Center */
+
+.container{
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    height:85vh;
+}
+
+/* Login Box */
+
+.login-box{
+
+    width:380px;
+
+    backdrop-filter:blur(20px);
+
+    background:rgba(255,255,255,.15);
+
+    border:2px solid rgba(255,255,255,.3);
+
+    border-radius:20px;
+
+    padding:35px;
+
+    color:#222;
+
+    position:relative;
+
+    box-shadow:0 10px 40px rgba(0,0,0,.4);
+}
+
+.close{
+
+    position:absolute;
+
+    right:10px;
+
+    top:10px;
+
+    width:35px;
+
+    height:35px;
+
+    background:#1b2430;
+
+    color:white;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    border-radius:8px;
+
+    cursor:pointer;
+}
+
+.login-box h1{
+
+    text-align:center;
+
+    margin-bottom:35px;
+}
+
+/* Input */
+
+.input-box{
+
+    position:relative;
+
+    margin:25px 0;
+}
+
+.input-box input{
+
+    width:100%;
+
+    padding:10px;
+
+    border:none;
+
+    outline:none;
+
+    background:transparent;
+
+    border-bottom:2px solid #333;
+
+    font-size:16px;
+}
+
+.input-box i{
+
+    position:absolute;
+
+    right:10px;
+
+    top:12px;
+}
+
+.remember{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    font-size:14px;
+
+    margin-bottom:25px;
+}
+
+.remember a{
+
+    text-decoration:none;
+
+    color:#222;
+}
+
+/* Button */
+
+.btn{
+
+    width:100%;
+
+    height:45px;
+
+    border:none;
+
+    border-radius:8px;
+
+    background:#162433;
+
+    color:white;
+
+    font-size:17px;
+
+    cursor:pointer;
+}
+
+p{
+
+    text-align:center;
+
+    margin-top:20px;
+}
+
+p a{
+
+    text-decoration:none;
+
+    font-weight:bold;
+
+    color:#162433;
+}
+    </style>
+</head>
+<body>
+
+<header>
+
+    <div class="logo">
+        Logo
+    </div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Services</a>
+        <a href="#">Contact</a>
+    </nav>
+
+    <button class="login-btn">
+        Login
+    </button>
+
+</header>
+
+
+<div class="container">
+
+<div class="login-box">
+
+<div class="close">
+<i class="fa-solid fa-xmark"></i>
+</div>
+
+<h1>Login</h1>
+
+<div class="input-box">
+
+<input type="email" placeholder="Email">
+
+<i class="fa-solid fa-envelope"></i>
+
+</div>
+
+
+<div class="input-box">
+
+<input type="password" placeholder="Password">
+
+<i class="fa-solid fa-lock"></i>
+
+</div>
+
+<div class="remember">
+
+<label>
+<input type="checkbox">
+Remember me
+</label>
+
+<a href="#">Forgot Password?</a>
+
+</div>
+
+<button class="btn">
+Login
+</button>
+
+<p>
+Don't have an account?
+<a href="#">Register</a>
+</p>
+
+</div>
+
+</div>
+
+</body>
+</html>
